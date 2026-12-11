@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CryptoFlow — Market Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<div class="shell">
+<aside class="sidebar glass">
+  <div class="brand"><div class="brandmark">₿</div><div><b>CryptoFlow</b><small>MARKET INTELLIGENCE</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <button class="nav active" data-page="overview">◫ <span>Overview</span></button>
+  <button class="nav" data-page="markets">◈ <span>Markets</span></button>
+  <button class="nav" data-page="watchlist">☆ <span>Watchlist</span></button>
+  <button class="nav" data-page="portfolio">▤ <span>Portfolio</span></button>
+  <button class="nav" data-page="alerts">◉ <span>Price alerts</span></button>
+  <button class="nav" data-page="history">⌁ <span>Historical data</span></button>
+  <button class="nav" data-page="exports">⇩ <span>Data export</span></button>
+  <div class="sidebar-bottom"><div class="avatar">SV</div><div><b>Local workspace</b><small>Personal tracker</small></div></div>
+</aside>
+<main>
+<header class="topbar glass">
+  <div><div class="eyebrow">MARKET OVERVIEW / <span id="today">TODAY</span></div><h1 id="pageTitle">Market overview</h1></div>
+  <div class="top-actions"><span id="providerPill" class="pill muted">Connecting…</span><button id="refreshBtn" class="iconbtn" title="Refresh">↻</button><button id="themeBtn" class="iconbtn" title="Toggle theme">◐</button></div>
+</header>
+<section id="notice" class="notice hidden"></section>
+<section id="overviewPage" class="page">
+  <div class="hero glass"><div><span class="eyebrow">YOUR MARKET, IN FOCUS</span><h2>Clarity in every<br><em>market movement.</em></h2><p>Track digital assets with a calmer, more intelligent view of the market.</p><button class="primary" id="enableDemo">Enable demo dataset <span>→</span></button></div><div class="hero-orb"><div class="orb-core">₿</div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><span class="orb-tag tag1">LIVE MARKETS</span><span class="orb-tag tag2">DATA INSIGHT</span></div></div>
+  <div class="stats">
+    <article class="stat glass"><span>Total tracked assets</span><strong id="assetCount">—</strong><small>Provider response</small></article>
+    <article class="stat glass"><span>Top market cap</span><strong id="topCap">—</strong><small>Largest available asset</small></article>
+    <article class="stat glass"><span>24h market volume</span><strong id="volume">—</strong><small>Visible market sample</small></article>
+    <article class="stat glass"><span>Data mode</span><strong id="dataMode">—</strong><small id="lastUpdated">Waiting for data</small></article>
+  </div>
+  <div class="sectionhead"><div><span class="eyebrow">MARKET PULSE</span><h3>Top market assets</h3></div><button class="textbtn" data-goto="markets">View all markets →</button></div>
+  <div class="panel glass"><div class="panelhead"><div><b>Market performance</b><small>Current provider snapshot</small></div><span class="live-dot">● DATA</span></div><div class="chartwrap"><canvas id="marketChart"></canvas></div></div>
+  <div class="sectionhead"><div><span class="eyebrow">LEADERS</span><h3>Top cryptocurrencies</h3></div></div><div id="topCoins" class="coin-grid"></div>
+</section>
+<section id="marketsPage" class="page hidden">
+ <div class="toolbar glass"><input id="search" placeholder="Search coin name or symbol…"><select id="sort"><option value="rank">Market rank</option><option value="price">Price: high to low</option><option value="change">24h change</option><option value="cap">Market cap</option></select><select id="filter"><option value="all">All assets</option><option value="gainers">Gainers</option><option value="losers">Losers</option></select></div>
+ <div class="tablepanel glass"><table><thead><tr><th>#</th><th>ASSET</th><th>PRICE</th><th>24H</th><th>MARKET CAP</th><th>VOLUME</th><th>ACTION</th></tr></thead><tbody id="marketRows"></tbody></table></div>
+</section>
+<section id="watchlistPage" class="page hidden"><div class="sectionhead"><div><span class="eyebrow">SAVED ASSETS</span><h3>Your watchlist</h3></div></div><div id="watchRows" class="listpanel glass"></div></section>
+<section id="portfolioPage" class="page hidden"><div class="sectionhead"><div><span class="eyebrow">HOLDINGS</span><h3>Portfolio tracker</h3></div></div><div class="formpanel glass"><select id="portCoin"></select><input id="portQty" type="number" min="0" step="any" placeholder="Quantity"><input id="portBuy" type="number" min="0" step="any" placeholder="Purchase price USD"><button class="primary" id="addHolding">Add holding</button></div><div id="portfolioRows" class="listpanel glass"></div><p class="hint">Portfolio values are estimates based on current market quotes, not exchange balances.</p></section>
+<section id="alertsPage" class="page hidden"><div class="sectionhead"><div><span class="eyebrow">PRICE CONDITIONS</span><h3>Price alerts</h3></div></div><div class="formpanel glass"><select id="alertCoin"></select><select id="alertDirection"><option value="above">Price rises above</option><option value="below">Price falls below</option></select><input id="alertTarget" type="number" min="0" step="any" placeholder="Target price USD"><button class="primary" id="addAlert">Create alert</button></div><div id="alertRows" class="listpanel glass"></div><p class="hint">Alerts are saved locally. Background push/email delivery is not configured.</p></section>
+<section id="historyPage" class="page hidden"><div class="sectionhead"><div><span class="eyebrow">DATABASE</span><h3>Historical records</h3></div><button class="primary" id="snapshotBtn">Save live snapshot</button></div><div id="historyRows" class="listpanel glass"></div><p class="hint">Live snapshots are recorded only when the provider returns live market data.</p></section>
+<section id="exportsPage" class="page hidden"><div class="sectionhead"><div><span class="eyebrow">YOUR DATA</span><h3>Export center</h3></div></div><div class="exportgrid glass">
+<a href="/api/export/watchlist">↓ <b>Watchlist CSV</b><small>Saved assets</small></a><a href="/api/export/portfolio">↓ <b>Portfolio CSV</b><small>Holdings and purchase data</small></a><a href="/api/export/history">↓ <b>History CSV</b><small>Stored market snapshots</small></a><a href="/api/export/alerts">↓ <b>Alerts CSV</b><small>Configured price alerts</small></a>
+<a href="/api/sample/sample_market_5000_rows.csv">↓ <b>Market sample CSV</b><small>5,000 demo market rows</small></a><a href="/api/sample/unique_crypto_assets_5000.csv">↓ <b>Asset list CSV</b><small>5,000 synthetic asset rows</small></a><a href="/api/sample/historical_prices_5000_records.csv">↓ <b>Historical sample CSV</b><small>5,000 simulated observations</small></a>
+</div><div class="hint">The three bundled 5,000-row datasets are synthetic development fixtures and are labelled SYNTHETIC_DEMO.</div></section>
+<footer>CRYPTOFLOW <span>•</span> DATA SHOULD BE CLEAR. DECISIONS SHOULD BE YOURS.</footer>
+</main></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
